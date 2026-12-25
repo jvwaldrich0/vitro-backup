@@ -142,7 +142,7 @@ Early, and developed on one machine: Arch Linux, Plasma 6.7, Qt 6.12, restic 0.2
 - In a virtual machine with the real systemd: the disk pulled out while it was written to, a full disk, suspend, the session ended, the power cut, the clock set back a year, and four days turned off.
 - Damaged and missing files in the backups, and hostile backups made by hand, with links, `..`, absolute paths and device files. Nothing was written outside of the chosen folder.
 - SFTP with a real server on the same computer, that was killed in the middle and later had another key. KWallet and GNOME Keyring, open, closed and missing.
-- Each important protection was also taken out on purpose, to see that the tests notice.
+- The important protections were also taken out one at a time, to see that the tests notice: 27 of 33 do. The other six have a second check beside them, or can't be seen from a test.
 - Not tried: a real external disk or NAS, a slow or huge backup, real mobile internet, a real printer, a screen reader.
 
 The interface is in English, Portuguese and Spanish; the languages are in `i18n/`. To run the tests: `cmake --build build --target tst_rules tst_restore tst_hostile tst_service tst_window && ctest --test-dir build`. They work in temporary folders, on a bus of their own, and skip what needs restic when it isn't there.

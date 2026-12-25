@@ -74,7 +74,13 @@ struct World {
         return out;
     }
     Work work() { return Work(around, plan, password, &stop); }
-    bool create() { return work().create()["result"_L1].toString().isEmpty(); }
+    bool create()
+    {
+        const QJsonObject out = work().create();
+        if (!out["result"_L1].toString().isEmpty())
+            qWarning() << out;
+        return out["result"_L1].toString().isEmpty();
+    }
     QJsonObject backup(qint64 files = 0, qint64 bytes = 0) { return work().backup(files, bytes); }
     QJsonObject restore(const QString &snapshot, const QByteArrayList &paths, const QString &way, const QByteArray &folder = {}, qint64 time = 1'760'000'000'000)
     {

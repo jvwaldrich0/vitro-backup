@@ -540,7 +540,7 @@ void tst_restore::locks()
     QVERIFY(Engine::ours(lock)); // the same one, dead
     lock["hostname"_L1] = u"another-computer"_s;
     QVERIFY(!Engine::ours(lock));
-    QVERIFY(QFile::remove(Engine::notes()));
+    QVERIFY(QFile::remove(Engine::notes()) && note(1, now - 5)); // forgotten
     // it is dead now, but this program didn't start it: it could be one of another computer with the same name
     const QJsonObject held = w.work().check(10);
     QCOMPARE(resultOf(held), u"locked"_s);

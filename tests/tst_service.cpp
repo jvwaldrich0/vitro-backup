@@ -487,8 +487,9 @@ void tst_service::killed() // at any moment, the service or restic. The next run
             ++cut;
             if (whom != 1) // restic
                 for (const QString &pid : QDir(u"/proc"_s).entryList(QDir::Dirs | QDir::NoDotAndDotDot)) {
-                    QFile name(u"/proc/"_s + pid + u"/comm"_s);
-                    if (name.open(QIODevice::ReadOnly) && name.readAll().trimmed() == "restic")
+                    QFile stat(u"/proc/"_s + pid + u"/stat"_s);
+                    const QByteArray line = stat.open(QIODevice::ReadOnly) ? stat.readAll() : QByteArray();
+                    if (line.contains(" (restic) ") && line.split(')').last().split(' ').value(2).toLongLong() == child.processId()) // never one of somebody else
                         ::kill(pid.toInt(), SIGKILL);
                 }
         }
