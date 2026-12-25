@@ -21,6 +21,11 @@ Vault::Answer trouble(const char *what, GError *error)
     g_clear_error(&error);
     return out;
 }
+Service wallet(GError **error) // the shared one of libsecret would stay with a wallet program that ended meanwhile
+{
+    secret_service_disconnect();
+    return Service(secret_service_get_sync(SECRET_SERVICE_OPEN_SESSION, nullptr, error));
+}
 // The wallet that new passwords go to. Without one, or a closed one, nothing can be said about what is in it
 bool closed(SecretService *service)
 {
@@ -34,7 +39,7 @@ bool closed(SecretService *service)
 Vault::Answer Vault::read(const QString &id, bool ask)
 {
     GError *error = nullptr;
-    const Service service(secret_service_get_sync(SecretServiceFlags(SECRET_SERVICE_OPEN_SESSION), nullptr, &error));
+    const Service service = wallet(&error);
     if (!service)
         return trouble("walletMissing", error);
     if (ask && closed(service.get())) {
@@ -74,7 +79,7 @@ Vault::Answer Vault::read(const QString &id, bool ask)
 Vault::Answer Vault::write(const QString &id, const QString &label, const Password &password)
 {
     GError *error = nullptr;
-    const Service service(secret_service_get_sync(SECRET_SERVICE_OPEN_SESSION, nullptr, &error));
+    const Service service = wallet(&error);
     if (!service)
         return trouble("walletMissing", error);
     SecretValue *value = secret_value_new(password->data(), gssize(password->size()), "text/plain");
