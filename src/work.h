@@ -57,7 +57,7 @@ private:
     void tell(const QString &phase, double percent = -1, const QJsonObject &more = {});
 
     const Around m_around;
-    const Plan m_plan;
+    Plan m_plan;
     const Password m_password;
     const std::atomic_bool *m_stop;
     const Progress m_progress;

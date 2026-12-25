@@ -194,7 +194,9 @@ void Work::lists()
 
 QJsonObject Work::probe()
 {
-    Target target = m_plan.target;
+    if (m_plan.target.kind == Target::Folder) // on a disk of its own it is found by the number of the disk
+        m_plan.target = Targets::describe(m_plan.target.path, m_around.mounts);
+    Target &target = m_plan.target;
     m_reach = Targets::reach(target, m_around.mounts);
     if (!m_reach.waits.isEmpty())
         return failed(m_reach.waits);

@@ -17,7 +17,9 @@
 #include <poll.h>
 #include <sys/prctl.h>
 #include <sys/resource.h>
+#include <sys/stat.h>
 #include <sys/syscall.h>
+#include <sys/sysmacros.h>
 #include <sys/wait.h>
 #include <unistd.h>
 
@@ -201,6 +203,16 @@ Engine::Kind Engine::judge(int code, const QByteArray &text)
     return Other;
 }
 
+// Is the disk that this folder is on still there? restic itself would try again for a quarter of an hour
+static bool vanished(int folder)
+{
+    const Held::Fd again(openat(folder, ".", O_RDONLY | O_DIRECTORY | O_CLOEXEC));
+    if (again < 0 && (errno == EIO || errno == ENODEV || errno == ESTALE || errno == ENOTCONN))
+        return true;
+    struct stat s;
+    return fstat(folder, &s) == 0 && major(s.st_dev) != 0 && access("/sys/dev/block", F_OK) == 0 && access(("/sys/dev/block/" + QByteArray::number(major(s.st_dev)) + ':' + QByteArray::number(minor(s.st_dev))).constData(), F_OK) != 0;
+}
+
 Engine::Answer Engine::run(const Place &place, const Password &password, const Order &order)
 {
     Answer answer;
@@ -290,15 +302,21 @@ Engine::Answer Engine::run(const Place &place, const Password &password, const O
                 answer.out += line + '\n';
         }
     };
-    QElapsedTimer asked;
+    QElapsedTimer asked, looked;
+    looked.start();
+    bool gone = false;
     pollfd both[2] = {{outOut, POLLIN, 0}, {errOut, POLLIN, 0}};
     while (both[0].fd >= 0 || both[1].fd >= 0) {
-        poll(both, 2, order.stop ? 150 : -1);
-        if (order.stop && *order.stop) {
+        poll(both, 2, order.stop ? 150 : 2000);
+        if (!gone && place.folder >= 0 && looked.elapsed() > 2000) {
+            gone = vanished(place.folder);
+            looked.start();
+        }
+        if (gone || (order.stop && *order.stop)) {
             if (!asked.isValid()) {
                 kill(child, SIGINT); // it puts its lock away
                 asked.start();
-            } else if (asked.elapsed() > 15'000)
+            } else if (asked.elapsed() > (gone ? 3000 : 15'000))
                 kill(-child, SIGKILL); // with the ssh that it waits for
         }
         for (int i = 0; i < 2; ++i) {
@@ -316,10 +334,12 @@ Engine::Answer Engine::run(const Place &place, const Password &password, const O
     int status = 0;
     while (waitpid(child, &status, 0) < 0 && errno == EINTR) { }
     answer.code = WIFEXITED(status) ? WEXITSTATUS(status) : -WTERMSIG(status);
-    answer.kind = asked.isValid() && answer.code != 0 ? Stopped : answer.code == 127 ? NotInstalled : judge(answer.code, tail);
-    if (answer.problem.isEmpty())
+    answer.kind = gone && answer.code != 0 ? Gone : asked.isValid() && answer.code != 0 ? Stopped : answer.code == 127 ? NotInstalled : judge(answer.code, tail);
+    if (answer.kind == Gone && gone)
+        answer.problem.clear(); // only that it was stopped
+    else if (answer.problem.isEmpty())
         answer.problem = QString::fromUtf8(tail).trimmed().section(u'\n', -1);
-    if (answer.code < 0 && answer.kind != Stopped)
+    if (answer.code < 0 && answer.kind != Stopped && answer.kind != Gone)
         answer.problem = u"restic was ended by signal %1"_s.arg(-answer.code);
     return answer;
 }

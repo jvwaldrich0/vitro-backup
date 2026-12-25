@@ -515,9 +515,11 @@ QString Service::Setup(const QString &plan, const QDBusUnixFileDescriptor &passw
                 return made;
             }
         return out;
-    }, [this, wanted](const QJsonObject &out) {
-        if (out["result"_L1].toString().isEmpty())
-            adopt(wanted);
+    }, [this, wanted](const QJsonObject &out) mutable {
+        if (!out["result"_L1].toString().isEmpty())
+            return;
+        wanted.target = Target::from(out["target"_L1].toObject()); // as it was found
+        adopt(wanted);
     });
 }
 
