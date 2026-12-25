@@ -1,0 +1,8 @@
+Joao V. Waldrich <contact@waldrich.lu>
+
+The look and the window come from the other Vitro apps, by the same author.
+Glyphs from Material Symbols, by Google (Apache-2.0, see LICENSES/material-symbols.txt)
+The backups are made, encrypted and stored by restic (BSD-2-Clause), which is a program of its own and isn't part of this.
+Used as libraries: Qt (LGPL-3.0), KWindowSystem (KDE, LGPL-2.1-or-later) and libsecret (LGPL-2.1-or-later). The tests also use OpenSSL (Apache-2.0).
+
+What the app does was compared with Déjà Dup (GNOME). No code of it is here.
