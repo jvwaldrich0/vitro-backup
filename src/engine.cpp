@@ -210,8 +210,8 @@ Engine::Answer Engine::run(const Place &place, const Password &password, const O
     if (!password)
         return {-1, WrongPassword, {}, {}};
     QByteArrayList words{QFile::encodeName(path), "-r", place.folder >= 0 ? QByteArray("/proc/self/fd/3") : place.repository, "--password-file", "/proc/self/fd/4", "--cache-dir", QFile::encodeName(cache()) + "/restic"};
-    for (const QByteArray &option : place.options)
-        words << "-o" << option;
+    for (QByteArray option : place.options) // restic reads each as a line of CSV
+        words << "-o" << '"' + option.replace('"', "\"\"") + '"';
     words += order.words;
     QByteArrayList around = surroundings(order.calm);
     const std::vector<char *> argv = pointers(words), envp = pointers(around);
