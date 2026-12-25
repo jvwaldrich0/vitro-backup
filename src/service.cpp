@@ -731,6 +731,7 @@ QString Service::State() const
     out["count"_L1] = m_state["snapshots"_L1].toArray().size();
     // the two that people and the island look at first
     out["percent"_L1] = m_job.isEmpty() ? -1 : m_job["percent"_L1].toInt(-1);
+    out["waitsSay"_L1] = Words::problem(m_waits);
     out["say"_L1] = !m_state["problem"_L1].toObject().isEmpty() ? Words::problem(m_state["problem"_L1]["word"_L1].toString()) : out["late"_L1].toBool() ? tr("There is no recent backup") : QString();
     return compact(out);
 }

@@ -4,17 +4,17 @@
 <context>
     <name>Desk</name>
     <message numerus="yes">
-        <location filename="../src/desk.cpp" line="202"/>
+        <location filename="../src/desk.cpp" line="203"/>
         <source>%n minute(s) ago</source>
         <translation><numerusform>%n minute ago</numerusform><numerusform>%n minutes ago</numerusform></translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/desk.cpp" line="202"/>
+        <location filename="../src/desk.cpp" line="203"/>
         <source>%n hour(s) ago</source>
         <translation><numerusform>%n hour ago</numerusform><numerusform>%n hours ago</numerusform></translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/desk.cpp" line="202"/>
+        <location filename="../src/desk.cpp" line="203"/>
         <source>%n day(s) ago</source>
         <translation><numerusform>%n day ago</numerusform><numerusform>%n days ago</numerusform></translation>
     </message>
@@ -77,12 +77,12 @@
 <context>
     <name>RestorePage</name>
     <message numerus="yes">
-        <location filename="../qml/RestorePage.qml" line="223"/>
+        <location filename="../qml/RestorePage.qml" line="234"/>
         <source>in %n backup(s)</source>
         <translation><numerusform>in %n backup</numerusform><numerusform>in %n backups</numerusform></translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/RestorePage.qml" line="234"/>
+        <location filename="../qml/RestorePage.qml" line="245"/>
         <source>%n chosen</source>
         <translation><numerusform>%n chosen</numerusform><numerusform>%n chosen</numerusform></translation>
     </message>
@@ -118,7 +118,7 @@
 <context>
     <name>Service</name>
     <message numerus="yes">
-        <location filename="../src/service.cpp" line="763"/>
+        <location filename="../src/service.cpp" line="766"/>
         <source>The last complete backup is %n day(s) old</source>
         <translation><numerusform>The last complete backup is %n day old</numerusform><numerusform>The last complete backup is %n days old</numerusform></translation>
     </message>

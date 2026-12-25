@@ -30,7 +30,7 @@ target_link_libraries(vitro-backupd PRIVATE work)
 file(GLOB QML_FILES RELATIVE ${CMAKE_SOURCE_DIR} CONFIGURE_DEPENDS qml/*.qml)
 set_source_files_properties(qml/Theme.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 qt_add_library(window STATIC)
-qt_add_qml_module(window URI VitroBackup
+qt_add_qml_module(window URI VitroBackup OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/VitroBackup
     SOURCES src/desk.h src/desk.cpp src/sheet.h src/sheet.cpp src/frame.h src/frame.cpp src/mark.h src/mark.cpp
     QML_FILES ${QML_FILES})
 target_link_libraries(window PUBLIC work Qt6::Concurrent Qt6::PrintSupport Qt6::Quick Qt6::Svg Qt6::Widgets KF6::WindowSystem)

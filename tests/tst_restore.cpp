@@ -35,6 +35,7 @@ private Q_SLOTS:
     void compared();
     void searched();
     void damaged();
+    void hole();
     void missingPack();
     void repaired();
     void locks();
@@ -439,6 +440,26 @@ void tst_restore::damaged() // one byte is wrong
     QCOMPARE(QDir(QFile::decodeName(to)).entryList(QDir::Files).size(), 7 - lost); // nothing under its own name that isn't whole
 }
 
+void tst_restore::hole() // a big file of which one part is gone comes back under another name
+{
+    World w;
+    const QByteArray whole = World::noise(60'000'000, 7);
+    w.write("home/long", whole);
+    QVERIFY(w.create());
+    const QString id = w.backup()["snapshot"_L1].toString();
+    flip(pack(w, true), 5000);
+    for (const QString &way : {u"beside"_s, u"replace"_s}) {
+        const QJsonObject out = w.restore(id, {w.at("home/long")}, way);
+        QCOMPARE(resultOf(out), u"partial"_s);
+        QCOMPARE(out["damaged"_L1].toArray().size(), 1);
+        const QByteArray to = Text::unpack(out["places"_L1][0].toString());
+        QVERIFY2(to.contains("(damaged "), to.constData());
+        const QByteArray found = w.read(to);
+        QVERIFY(found.size() == whole.size() && found != whole); // what could be read is there
+        QCOMPARE(w.read(w.at("home/long")), whole);
+    }
+}
+
 void tst_restore::missingPack()
 {
     World w;
@@ -506,8 +527,20 @@ void tst_restore::locks()
     QTRY_VERIFY_WITH_TIMEOUT(!QDir(locks).entryList(QDir::Files).isEmpty(), 15'000);
     GOOD(w.backup()); // another one that only adds is in nobody's way
     QCOMPARE(resultOf(w.work().check(10)), u"locked"_s); // and one that works there is never disturbed
-    kill(pid_t(holder.processId()), SIGKILL);
+    const qint64 living = holder.processId(), now = QDateTime::currentSecsSinceEpoch();
+    QJsonObject lock{{"pid"_L1, living}, {"time"_L1, QDateTime::fromSecsSinceEpoch(now).toString(Qt::ISODate)}, {"hostname"_L1, QSysInfo::machineHostName()}};
+    const auto note = [](qint64 pid, qint64 at) {
+        QFile notes(Engine::notes());
+        return notes.open(QIODevice::Append) && notes.write(QByteArray::number(pid) + ' ' + QByteArray::number(at) + '\n') > 0;
+    };
+    QVERIFY(note(living, now - 5));
+    QVERIFY(!Engine::ours(lock)); // it is one of ours, but it works
+    kill(pid_t(living), SIGKILL);
     holder.waitForFinished();
+    QVERIFY(Engine::ours(lock)); // the same one, dead
+    lock["hostname"_L1] = u"another-computer"_s;
+    QVERIFY(!Engine::ours(lock));
+    QVERIFY(QFile::remove(Engine::notes()));
     // it is dead now, but this program didn't start it: it could be one of another computer with the same name
     const QJsonObject held = w.work().check(10);
     QCOMPARE(resultOf(held), u"locked"_s);
@@ -516,10 +549,7 @@ void tst_restore::locks()
     // written down as one of ours
     const qint64 pid = holderPid(w);
     QVERIFY(pid > 0);
-    QFile notes(Engine::notes());
-    QVERIFY(notes.open(QIODevice::Append));
-    notes.write(QByteArray::number(pid) + ' ' + QByteArray::number(QDateTime::currentSecsSinceEpoch() - 5) + '\n');
-    notes.close();
+    QVERIFY(note(pid, now - 5));
     GOOD(w.work().check(10));
     QCOMPARE(QDir(locks).entryList(QDir::Files).size(), 0);
 }
@@ -631,6 +661,11 @@ void tst_restore::goneTarget()
     QVERIFY(QDir().mkdir(QFile::decodeName(w.at("disk")))); // the empty mount folder
     QCOMPARE(resultOf(w.backup()), u"noRepository"_s);
     QCOMPARE(QDir(QFile::decodeName(w.at("disk"))).entryList(QDir::AllEntries | QDir::Hidden | QDir::NoDotAndDotDot).size(), 0); // nothing is written there
+    World other; // a link or a plan changed by hand can put the place inside of what is copied, after the start
+    other.write("home/a", "1");
+    QVERIFY(other.create());
+    other.plan.sources = {other.at("disk")};
+    QCOMPARE(resultOf(other.backup()), u"inside"_s);
 }
 
 QTEST_GUILESS_MAIN(tst_restore)

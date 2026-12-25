@@ -3,6 +3,7 @@
 // itself, so that it can be killed.
 #include "purse.h"
 
+#include <sys/file.h>
 #include <QDBusConnectionInterface>
 #include <QDBusPendingCallWatcher>
 #include <QDBusReply>
@@ -148,6 +149,8 @@ void tst_service::nothingYet()
         call(QString::fromLatin1(method));
     QVERIFY(QDir(QFile::decodeName(m_world->at("disk"))).isEmpty());
     QCOMPARE(m_bell.said.size(), 0);
+    const Held::Fd lock(open(QFile::encodeName(m_around.state + u"/lock"_s).constData(), O_RDWR | O_CLOEXEC));
+    QVERIFY(lock >= 0 && flock(lock, LOCK_EX | LOCK_NB) != 0); // also for a session with another bus
     Service second(m_around); // for one home folder there is one
     QVERIFY(!second.claim());
     QSignalSpy idle(m_service.get(), &Service::idle);
@@ -234,6 +237,20 @@ void tst_service::ticks()
     QVERIFY(rests());
     QCOMPARE(state()["count"_L1].toInt(), 1); // the older one went, by the rules
     QCOMPARE(m_bell.said.size(), 0);
+    // the same plan, with the backups on another computer
+    m_service.reset();
+    QFile file(m_around.config + u"/plan.json"_s);
+    QVERIFY(file.open(QIODevice::ReadOnly));
+    QJsonObject plan = QJsonDocument::fromJson(file.readAll()).object();
+    file.close();
+    plan["target"_L1] = QJsonObject{{"kind"_L1, "sftp"_L1}, {"user"_L1, "ana"_L1}, {"host"_L1, "nowhere.invalid"_L1}, {"path"_L1, "/backups"_L1}};
+    QVERIFY(file.open(QIODevice::WriteOnly));
+    file.write(QJsonDocument(plan).toJson());
+    file.close();
+    begin();
+    m_ahead = 2 * Policy::Day;
+    call(u"Tick"_s);
+    QCOMPARE(state()["waits"_L1].toString(), u"metered"_s);
 }
 
 void tst_service::failsAndSaysItOnce()
@@ -314,6 +331,10 @@ void tst_service::smaller()
     call(u"Clean"_s);
     QVERIFY(rests());
     QCOMPARE(state()["count"_L1].toInt(), 3);
+    for (int i = 0; i < 10; ++i) // the next one is as big as before, but nobody has said yet that the small ones are right
+        m_world->write("home/file " + QByteArray::number(i), World::noise(200'000, quint32(i)));
+    backup();
+    QCOMPARE(state()["count"_L1].toInt(), 4);
     call(u"Accept"_s);
     backup();
     QVERIFY(!state()["shrunk"_L1].toBool());

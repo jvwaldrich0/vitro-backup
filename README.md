@@ -138,7 +138,7 @@ While it works, [Dynamic Island](https://github.com/jvwaldrich0/dynamic-island) 
 Early, and developed on one machine: Arch Linux, Plasma 6.7, Qt 6.12, restic 0.20. It hasn't kept anybody's real files yet, so keep the backups you have until you restored from this one.
 
 - **Restoring is what the tests are about.** Each compares every byte, permission, time, link, hole, attribute and name with what was there, also with names that have line breaks, broken letters or 255 bytes, and with only the backups and the password on an empty computer.
-- The service or restic was killed at 40 random moments. All 40 times the next run went on, every byte of the backups was good, and each backup was restored and compared.
+- The service or restic was killed at 100 random moments, 97 of them in the middle of a backup. Each time the next run went on, every byte of the backups was good, and each backup was restored and compared.
 - In a virtual machine with the real systemd: the disk pulled out while it was written to, a full disk, suspend, the session ended, the power cut, the clock set back a year, and four days turned off.
 - Damaged and missing files in the backups, and hostile backups made by hand, with links, `..`, absolute paths and device files. Nothing was written outside of the chosen folder.
 - SFTP with a real server on the same computer, that was killed in the middle and later had another key. KWallet and GNOME Keyring, open, closed and missing.

@@ -12,6 +12,7 @@
 #include <QDBusServiceWatcher>
 #include <QDBusUnixFileDescriptor>
 #include <QDateTime>
+#include <QDir>
 #include <QFile>
 #include <QFutureWatcher>
 #include <QGuiApplication>
@@ -202,7 +203,7 @@ QString Desk::ago(double ms) const
     return ms <= 0 ? tr("never") : minutes < 2 ? tr("just now") : minutes < 120 ? tr("%n minute(s) ago", "", int(minutes)) : minutes < 48 * 60 ? tr("%n hour(s) ago", "", int(minutes / 60)) : tr("%n day(s) ago", "", int(minutes / 1440));
 }
 
-QString Desk::pack(const QUrl &file) const { return Text::pack(QFile::encodeName(file.toLocalFile())); }
+QString Desk::pack(const QUrl &file) const { return Text::pack(QFile::encodeName(QDir::cleanPath(file.toLocalFile()))); }
 QString Desk::typed(const QString &path) const { return Text::pack(path.trimmed().toUtf8()); }
 QString Desk::name(const QString &packed) const { return Text::name(Text::unpack(packed)); }
 

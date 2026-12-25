@@ -12,47 +12,47 @@
 <context>
     <name>Desk</name>
     <message>
-        <location filename="../src/desk.cpp" line="148"/>
+        <location filename="../src/desk.cpp" line="149"/>
         <source>It can only be saved on this computer or a disk of it.</source>
         <translation>Solo se puede guardar en este equipo o en un disco suyo.</translation>
     </message>
     <message>
-        <location filename="../src/desk.cpp" line="158"/>
+        <location filename="../src/desk.cpp" line="159"/>
         <source>Recovery sheet</source>
         <translation>Hoja de recuperación</translation>
     </message>
     <message>
-        <location filename="../src/desk.cpp" line="195"/>
+        <location filename="../src/desk.cpp" line="196"/>
         <source>Today</source>
         <translation>Hoy</translation>
     </message>
     <message>
-        <location filename="../src/desk.cpp" line="195"/>
+        <location filename="../src/desk.cpp" line="196"/>
         <source>Yesterday</source>
         <translation>Ayer</translation>
     </message>
     <message>
-        <location filename="../src/desk.cpp" line="202"/>
+        <location filename="../src/desk.cpp" line="203"/>
         <source>never</source>
         <translation>nunca</translation>
     </message>
     <message>
-        <location filename="../src/desk.cpp" line="202"/>
+        <location filename="../src/desk.cpp" line="203"/>
         <source>just now</source>
         <translation>ahora mismo</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/desk.cpp" line="202"/>
+        <location filename="../src/desk.cpp" line="203"/>
         <source>%n minute(s) ago</source>
         <translation><numerusform>hace %n minuto</numerusform><numerusform>hace %n minutos</numerusform></translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/desk.cpp" line="202"/>
+        <location filename="../src/desk.cpp" line="203"/>
         <source>%n hour(s) ago</source>
         <translation><numerusform>hace %n hora</numerusform><numerusform>hace %n horas</numerusform></translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/desk.cpp" line="202"/>
+        <location filename="../src/desk.cpp" line="203"/>
         <source>%n day(s) ago</source>
         <translation><numerusform>hace %n día</numerusform><numerusform>hace %n días</numerusform></translation>
     </message>
@@ -946,102 +946,103 @@ Probablemente quedó de un fallo. Pero si ese equipo está haciendo una copia ah
         <translation>cambió</translation>
     </message>
     <message>
-        <location filename="../qml/RestorePage.qml" line="101"/>
+        <location filename="../qml/RestorePage.qml" line="102"/>
         <source>Backups in %1</source>
         <translation>Copias en %1</translation>
     </message>
     <message>
-        <location filename="../qml/RestorePage.qml" line="102"/>
+        <location filename="../qml/RestorePage.qml" line="103"/>
         <source>Close them</source>
         <translation>Cerrarlas</translation>
     </message>
     <message>
-        <location filename="../qml/RestorePage.qml" line="118"/>
+        <location filename="../qml/RestorePage.qml" line="119"/>
         <source>Backups</source>
         <translation>Copias</translation>
     </message>
     <message>
-        <location filename="../qml/RestorePage.qml" line="134"/>
+        <location filename="../qml/RestorePage.qml" line="135"/>
         <source>incomplete</source>
         <translation>incompleta</translation>
     </message>
     <message>
-        <location filename="../qml/RestorePage.qml" line="141"/>
+        <location filename="../qml/RestorePage.qml" line="142"/>
         <source>Find a file in all backups</source>
         <translation>Buscar un archivo en todas las copias</translation>
     </message>
     <message>
-        <location filename="../qml/RestorePage.qml" line="141"/>
+        <location filename="../qml/RestorePage.qml" line="142"/>
         <source>Back to the folders</source>
         <translation>Volver a las carpetas</translation>
     </message>
     <message>
-        <location filename="../qml/RestorePage.qml" line="141"/>
+        <location filename="../qml/RestorePage.qml" line="142"/>
         <source>Search</source>
         <translation>Buscar</translation>
     </message>
     <message>
-        <location filename="../qml/RestorePage.qml" line="150"/>
+        <location filename="../qml/RestorePage.qml" line="151"/>
         <source>The folder above</source>
         <translation>La carpeta superior</translation>
     </message>
     <message>
-        <location filename="../qml/RestorePage.qml" line="152"/>
+        <location filename="../qml/RestorePage.qml" line="153"/>
         <source>The other folders of this backup</source>
         <translation>Las otras carpetas de esta copia</translation>
     </message>
     <message>
-        <location filename="../qml/RestorePage.qml" line="168"/>
+        <location filename="../qml/RestorePage.qml" line="169"/>
+        <location filename="../qml/RestorePage.qml" line="212"/>
         <source>Files</source>
         <translation>Archivos</translation>
     </message>
     <message>
-        <location filename="../qml/RestorePage.qml" line="195"/>
+        <location filename="../qml/RestorePage.qml" line="196"/>
         <source>Go into it</source>
         <translation>Entrar</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/RestorePage.qml" line="223"/>
+        <location filename="../qml/RestorePage.qml" line="234"/>
         <source>in %n backup(s)</source>
         <translation><numerusform>en %n copia</numerusform><numerusform>en %n copias</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/RestorePage.qml" line="227"/>
+        <location filename="../qml/RestorePage.qml" line="238"/>
         <source>Nothing with this name is in the backups.</source>
         <translation>No hay nada con este nombre en las copias.</translation>
     </message>
     <message>
-        <location filename="../qml/RestorePage.qml" line="227"/>
+        <location filename="../qml/RestorePage.qml" line="238"/>
         <source>There is no backup yet.</source>
         <translation>Todavía no hay ninguna copia.</translation>
     </message>
     <message>
-        <location filename="../qml/RestorePage.qml" line="227"/>
+        <location filename="../qml/RestorePage.qml" line="238"/>
         <source>This folder is empty.</source>
         <translation>Esta carpeta está vacía.</translation>
     </message>
     <message>
-        <location filename="../qml/RestorePage.qml" line="228"/>
+        <location filename="../qml/RestorePage.qml" line="239"/>
         <source>Looking…</source>
         <translation>Mirando…</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/RestorePage.qml" line="234"/>
+        <location filename="../qml/RestorePage.qml" line="245"/>
         <source>%n chosen</source>
         <translation><numerusform>%n elegido</numerusform><numerusform>%n elegidos</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/RestorePage.qml" line="234"/>
+        <location filename="../qml/RestorePage.qml" line="245"/>
         <source>Choose what you want back</source>
         <translation>Elige lo que quieres recuperar</translation>
     </message>
     <message>
-        <location filename="../qml/RestorePage.qml" line="239"/>
+        <location filename="../qml/RestorePage.qml" line="250"/>
         <source>All of this folder…</source>
         <translation>Toda esta carpeta…</translation>
     </message>
     <message>
-        <location filename="../qml/RestorePage.qml" line="240"/>
+        <location filename="../qml/RestorePage.qml" line="251"/>
         <source>Restore…</source>
         <translation>Restaurar…</translation>
     </message>
@@ -1208,57 +1209,57 @@ Probablemente quedó de un fallo. Pero si ese equipo está haciendo una copia ah
     </message>
     <message>
         <location filename="../src/service.cpp" line="509"/>
-        <location filename="../src/service.cpp" line="554"/>
+        <location filename="../src/service.cpp" line="556"/>
         <source>Vitro Backup: password of %1</source>
         <translation>Vitro Backup: contraseña de %1</translation>
     </message>
     <message>
-        <location filename="../src/service.cpp" line="700"/>
+        <location filename="../src/service.cpp" line="702"/>
         <source>It is restored</source>
         <translation>Está restaurado</translation>
     </message>
     <message>
-        <location filename="../src/service.cpp" line="700"/>
+        <location filename="../src/service.cpp" line="702"/>
         <source>Restored, but not everything</source>
         <translation>Restaurado, pero no todo</translation>
     </message>
     <message>
-        <location filename="../src/service.cpp" line="700"/>
+        <location filename="../src/service.cpp" line="702"/>
         <source>It couldn&apos;t be restored</source>
         <translation>No se ha podido restaurar</translation>
     </message>
     <message>
-        <location filename="../src/service.cpp" line="732"/>
+        <location filename="../src/service.cpp" line="735"/>
         <source>There is no recent backup</source>
         <translation>No hay ninguna copia reciente</translation>
     </message>
     <message>
-        <location filename="../src/service.cpp" line="751"/>
+        <location filename="../src/service.cpp" line="754"/>
         <source>The backup is incomplete</source>
         <translation>La copia está incompleta</translation>
     </message>
     <message>
-        <location filename="../src/service.cpp" line="751"/>
+        <location filename="../src/service.cpp" line="754"/>
         <source>The backups are damaged</source>
         <translation>Las copias están dañadas</translation>
     </message>
     <message>
-        <location filename="../src/service.cpp" line="751"/>
+        <location filename="../src/service.cpp" line="754"/>
         <source>The backup failed</source>
         <translation>La copia ha fallado</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/service.cpp" line="763"/>
+        <location filename="../src/service.cpp" line="766"/>
         <source>The last complete backup is %n day(s) old</source>
         <translation><numerusform>La última copia completa tiene %n día</numerusform><numerusform>La última copia completa tiene %n días</numerusform></translation>
     </message>
     <message>
-        <location filename="../src/service.cpp" line="763"/>
+        <location filename="../src/service.cpp" line="766"/>
         <source>There is no complete backup yet</source>
         <translation>Todavía no hay ninguna copia completa</translation>
     </message>
     <message>
-        <location filename="../src/service.cpp" line="785"/>
+        <location filename="../src/service.cpp" line="788"/>
         <source>Open</source>
         <translation>Abrir</translation>
     </message>

@@ -86,6 +86,7 @@ Item {
     function up() { if (path !== "/" && !snapshot?.paths.includes(path)) read(desk.above(path)); }
     function restore() { if (count) app.restore(snapshot, Object.values(chosen)); }
     function version(hit, one) { return snapshots.find(s => s.id === one.snapshot); }
+    function versions(hit) { app.menu(hit.versions.filter(v => version(hit, v)).map(v => ({ name: desk.date(version(hit, v).time) + (hit.type === "dir" ? "" : "  ·  " + desk.size(v.size)), act: () => app.restore(version(hit, v), [hit]) })), -1); }
     Component.onCompleted: load()
     onOtherChanged: { path = ""; at = -1; load(); }
     onVisibleChanged: if (visible && !snapshots.length) load()
@@ -138,7 +139,7 @@ Item {
     }
     Item {
         anchors { left: page.narrow ? parent.left : dates.right; leftMargin: page.narrow ? 0 : 10; right: parent.right; top: banner.bottom; topMargin: page.other ? 8 : 0; bottom: parent.bottom }
-        TextBox { id: finding; width: parent.width - 4; implicitHeight: 34; radius: 17; atRight: false; hint: qsTr("Find a file in all backups"); room: 30; enabled: page.snapshots.length > 0; onAccepted: page.search(text); onEdited: if (!text) page.hits = null; GlyphButton { anchors { right: parent.right; rightMargin: 4; verticalCenter: parent.verticalCenter } glyph: finding.text && page.hits ? "close" : "search"; label: finding.text && page.hits ? qsTr("Back to the folders") : qsTr("Search"); onClicked: { if (page.hits) { finding.text = ""; page.hits = null; } else page.search(finding.text); } } }
+        TextBox { id: finding; width: parent.width - 4; implicitHeight: 34; radius: 17; atRight: false; hint: qsTr("Find a file in all backups"); room: 30; enabled: page.snapshots.length > 0; Keys.onDownPressed: (page.hits ? found : files).forceActiveFocus(); onAccepted: page.search(text); onEdited: if (!text) page.hits = null; GlyphButton { anchors { right: parent.right; rightMargin: 4; verticalCenter: parent.verticalCenter } glyph: finding.text && page.hits ? "close" : "search"; label: finding.text && page.hits ? qsTr("Back to the folders") : qsTr("Search"); onClicked: { if (page.hits) { finding.text = ""; page.hits = null; } else page.search(finding.text); } } }
         Row { // where it is
             id: crumbs
             y: 42
@@ -205,6 +206,10 @@ Item {
             model: page.hits ?? []
             spacing: 2
             boundsBehavior: Flickable.StopAtBounds
+            activeFocusOnTab: true
+            Keys.onReturnPressed: if (page.hits[currentIndex]) page.versions(page.hits[currentIndex])
+            Accessible.role: Accessible.List
+            Accessible.name: qsTr("Files")
             delegate: Rectangle {
                 id: hit
                 required property var modelData
@@ -212,6 +217,12 @@ Item {
                 height: 48
                 radius: 10
                 color: Theme.row
+                border.width: found.activeFocus && ListView.isCurrentItem ? 2 : 0
+                border.color: Theme.accent
+                Accessible.role: Accessible.ListItem
+                Accessible.name: modelData.name
+                Accessible.description: modelData.folder
+                Accessible.onPressAction: page.versions(modelData)
                 Glyph { x: 12; anchors.verticalCenter: parent.verticalCenter; size: 18; name: hit.modelData.type === "dir" ? "folder" : "description"; color: hit.modelData.type === "dir" ? Theme.accent : Theme.dim }
                 Column {
                     x: 40
@@ -220,7 +231,7 @@ Item {
                     Text { width: parent.width; elide: Text.ElideMiddle; text: hit.modelData.name; textFormat: Text.PlainText; color: Theme.text; font.pixelSize: 13 }
                     Text { width: parent.width; elide: Text.ElideMiddle; text: hit.modelData.folder; textFormat: Text.PlainText; color: Theme.dim; font.pixelSize: 11 }
                 }
-                Chip { id: versions; anchors { right: parent.right; rightMargin: 8; verticalCenter: parent.verticalCenter } glyph: "history"; text: qsTr("in %n backup(s)", "", hit.modelData.versions.length); onClicked: page.app.menu(hit.modelData.versions.filter(v => page.version(hit.modelData, v)).map(v => ({ name: page.desk.date(page.version(hit.modelData, v).time) + (hit.modelData.type === "dir" ? "" : "  ·  " + page.desk.size(v.size)), act: () => page.app.restore(page.version(hit.modelData, v), [hit.modelData]) })), -1) }
+                Chip { id: versions; activeFocusOnTab: false; anchors { right: parent.right; rightMargin: 8; verticalCenter: parent.verticalCenter } glyph: "history"; text: qsTr("in %n backup(s)", "", hit.modelData.versions.length); onClicked: page.versions(hit.modelData) }
             }
             Thumb { list: found }
         }
