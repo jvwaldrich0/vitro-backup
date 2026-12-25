@@ -19,7 +19,6 @@ Rectangle {
     implicitWidth: 200
     implicitHeight: 40
     radius: 12
-    opacity: enabled ? 1 : 0.45
     color: Theme.field
     border.width: input.activeFocus ? 1.5 : 1
     border.color: input.activeFocus ? Theme.accent : Theme.line
