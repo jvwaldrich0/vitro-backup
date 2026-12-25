@@ -45,6 +45,8 @@ Choose a day, go through the folders as they were then, or search for a name in 
 | **Only what is missing** | What was deleted comes back to its place, and what is there stays. |
 | **In the place of what is there** | You see first what would be replaced, and what was there is kept beside it. |
 
+The full path that it goes into is shown before anything is written, and so is the one of the backups when you choose their place.
+
 Files come back with their content, permissions, times, links, holes, extended attributes and access lists. If a part of a backup is damaged, you get all that can still be read. Files that aren't whole say so in their name, and never replace a good one.
 
 **On a new computer** install restic and Vitro Backup, choose *Restore from backups that exist*, then the place and the password from the recovery sheet.

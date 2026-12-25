@@ -49,6 +49,7 @@ public:
     Q_INVOKABLE QString name(const QString &packed) const; // for the eyes
     Q_INVOKABLE QString last(const QString &packed) const; // only its own name
     Q_INVOKABLE QString above(const QString &packed) const;
+    Q_INVOKABLE QString into(const QString &packed, const QString &way, const QString &folder) const; // where a restore puts it, for the eyes
     Q_INVOKABLE void show(const QString &packed); // in the file manager
     Q_INVOKABLE void copy(const QString &text, bool secret = false);
 

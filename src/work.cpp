@@ -226,6 +226,7 @@ QJsonObject Work::probe()
     out["exists"_L1] = exists;
     out["target"_L1] = target.json();
     out["name"_L1] = target.name();
+    out["place"_L1] = m_reach.remote ? target.name() : Text::name(m_reach.path); // in full, as it is right now
     if (Engine::program().isEmpty())
         return failed(u"engine"_s);
     if (m_reach.remote || (exists && m_password)) {
@@ -669,6 +670,14 @@ QJsonObject Work::compare(const QString &snapshot, const QByteArray &path)
     return out;
 }
 
+QByteArray Work::into(const QByteArray &path, const QString &way, const QByteArray &folder, const QByteArray &home)
+{
+    if (!folder.isEmpty())
+        return folder;
+    const QByteArray own = way == "fill"_L1 ? path : parentOf(path);
+    return way != "fill"_L1 && way != "replace"_L1 && access(own.constData(), W_OK | X_OK) != 0 ? home : own;
+}
+
 QJsonObject Work::restore(const Wish &wish)
 {
     m_calm = false;
@@ -686,9 +695,7 @@ QJsonObject Work::restore(const Wish &wish)
         const QByteArray &path = wish.paths[i];
         if (!path.startsWith('/') || path == "/")
             return failed(u"other"_s);
-        QByteArray parent = !wish.folder.isEmpty() ? wish.folder : way == Placing::Fill ? path : parentOf(path);
-        if (way == Placing::Beside && wish.folder.isEmpty() && access(parent.constData(), W_OK | X_OK) != 0)
-            parent = m_around.home; // its folder isn't there any more, or belongs to somebody else
+        const QByteArray parent = into(path, wish.way, wish.folder, m_around.home);
         // the name as it really is: one that was found by searching can have lost some bytes
         Engine::Answer answer;
         QJsonObject self;

@@ -12,47 +12,47 @@
 <context>
     <name>Desk</name>
     <message>
-        <location filename="../src/desk.cpp" line="149"/>
+        <location filename="../src/desk.cpp" line="150"/>
         <source>It can only be saved on this computer or a disk of it.</source>
         <translation>Só dá para salvar neste computador ou em um disco dele.</translation>
     </message>
     <message>
-        <location filename="../src/desk.cpp" line="159"/>
+        <location filename="../src/desk.cpp" line="160"/>
         <source>Recovery sheet</source>
         <translation>Folha de recuperação</translation>
     </message>
     <message>
-        <location filename="../src/desk.cpp" line="196"/>
+        <location filename="../src/desk.cpp" line="197"/>
         <source>Today</source>
         <translation>Hoje</translation>
     </message>
     <message>
-        <location filename="../src/desk.cpp" line="196"/>
+        <location filename="../src/desk.cpp" line="197"/>
         <source>Yesterday</source>
         <translation>Ontem</translation>
     </message>
     <message>
-        <location filename="../src/desk.cpp" line="203"/>
+        <location filename="../src/desk.cpp" line="204"/>
         <source>never</source>
         <translation>nunca</translation>
     </message>
     <message>
-        <location filename="../src/desk.cpp" line="203"/>
+        <location filename="../src/desk.cpp" line="204"/>
         <source>just now</source>
         <translation>agora há pouco</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/desk.cpp" line="203"/>
+        <location filename="../src/desk.cpp" line="204"/>
         <source>%n minute(s) ago</source>
         <translation><numerusform>há %n minuto</numerusform><numerusform>há %n minutos</numerusform></translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/desk.cpp" line="203"/>
+        <location filename="../src/desk.cpp" line="204"/>
         <source>%n hour(s) ago</source>
         <translation><numerusform>há %n hora</numerusform><numerusform>há %n horas</numerusform></translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/desk.cpp" line="203"/>
+        <location filename="../src/desk.cpp" line="204"/>
         <source>%n day(s) ago</source>
         <translation><numerusform>há %n dia</numerusform><numerusform>há %n dias</numerusform></translation>
     </message>
@@ -837,12 +837,12 @@ Ela provavelmente sobrou de uma falha. Mas, se aquele computador estiver fazendo
         <translation>Os backups vão para %1</translation>
     </message>
     <message>
-        <location filename="../qml/PlaceForm.qml" line="124"/>
+        <location filename="../qml/PlaceForm.qml" line="125"/>
         <source>%1 are free.</source>
         <translation>%1 estão livres.</translation>
     </message>
     <message>
-        <location filename="../qml/PlaceForm.qml" line="125"/>
+        <location filename="../qml/PlaceForm.qml" line="126"/>
         <source>This is the same disk as the one with your files. When it breaks or is stolen, the backups are gone with it. It only helps against files that are deleted by mistake.</source>
         <translation>Este é o mesmo disco dos seus arquivos. Se ele quebrar ou for roubado, os backups vão junto. Só ajuda contra arquivos excluídos por engano.</translation>
     </message>
@@ -1050,22 +1050,22 @@ Ela provavelmente sobrou de uma falha. Mas, se aquele computador estiver fazendo
 <context>
     <name>RestoreSheet</name>
     <message>
-        <location filename="../qml/RestoreSheet.qml" line="21"/>
+        <location filename="../qml/RestoreSheet.qml" line="23"/>
         <source>Restore “%1”</source>
         <translation>Restaurar “%1”</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/RestoreSheet.qml" line="21"/>
+        <location filename="../qml/RestoreSheet.qml" line="23"/>
         <source>Restore %n thing(s)</source>
         <translation><numerusform>Restaurar %n item</numerusform><numerusform>Restaurar %n itens</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/RestoreSheet.qml" line="22"/>
+        <location filename="../qml/RestoreSheet.qml" line="24"/>
         <source>From the backup of %1</source>
         <translation>Do backup de %1</translation>
     </message>
     <message>
-        <location filename="../qml/RestoreSheet.qml" line="37"/>
+        <location filename="../qml/RestoreSheet.qml" line="39"/>
         <source>Where shall it go?</source>
         <translation>Para onde vai?</translation>
     </message>
@@ -1083,11 +1083,6 @@ Ela provavelmente sobrou de uma falha. Mas, se aquele computador estiver fazendo
         <location filename="../qml/RestoreSheet.qml" line="111"/>
         <source>Nothing is replaced. When a name is taken, the one from the backup gets the date in its name.</source>
         <translation>Nada é substituído. Se um nome já existir, o do backup ganha a data no nome.</translation>
-    </message>
-    <message>
-        <location filename="../qml/RestoreSheet.qml" line="112"/>
-        <source>In %1</source>
-        <translation>Em %1</translation>
     </message>
     <message>
         <location filename="../qml/RestoreSheet.qml" line="112"/>
@@ -1130,52 +1125,58 @@ Ela provavelmente sobrou de uma falha. Mas, se aquele computador estiver fazendo
         <translation>O que está lá agora é guardado, com “replaced” e a hora no nome.</translation>
     </message>
     <message>
-        <location filename="../qml/RestoreSheet.qml" line="128"/>
+        <location filename="../qml/RestoreSheet.qml" line="119"/>
+        <source>Goes into %1</source>
+        <translation>Vai para %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/RestoreSheet.qml" line="135"/>
         <source>Comparing with what is there now…</source>
         <translation>Comparando com o que está lá agora…</translation>
     </message>
     <message>
-        <location filename="../qml/RestoreSheet.qml" line="128"/>
+        <location filename="../qml/RestoreSheet.qml" line="135"/>
         <source>Nothing is there now, so nothing is replaced.</source>
         <translation>Não há nada lá agora, então nada é substituído.</translation>
     </message>
     <message>
-        <location filename="../qml/RestoreSheet.qml" line="128"/>
+        <location filename="../qml/RestoreSheet.qml" line="135"/>
         <source>What is there is the same as in the backup.</source>
         <translation>O que está lá é igual ao backup.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/RestoreSheet.qml" line="128"/>
+        <location filename="../qml/RestoreSheet.qml" line="135"/>
         <source>%n file(s) go back to an older state.</source>
         <translation><numerusform>%n arquivo volta a um estado anterior.</numerusform><numerusform>%n arquivos voltam a um estado anterior.</numerusform></translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/RestoreSheet.qml" line="128"/>
+        <location filename="../qml/RestoreSheet.qml" line="135"/>
         <source>%n file(s) aren&apos;t in the backup and will only be in the replaced folder.</source>
         <translation><numerusform>%n arquivo não está no backup e ficará só na pasta substituída.</numerusform><numerusform>%n arquivos não estão no backup e ficarão só na pasta substituída.</numerusform></translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/RestoreSheet.qml" line="128"/>
+        <location filename="../qml/RestoreSheet.qml" line="135"/>
         <source>%n deleted file(s) come back.</source>
         <translation><numerusform>%n arquivo excluído volta.</numerusform><numerusform>%n arquivos excluídos voltam.</numerusform></translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/RestoreSheet.qml" line="130"/>
+        <location filename="../qml/RestoreSheet.qml" line="120"/>
+        <location filename="../qml/RestoreSheet.qml" line="137"/>
         <source>And %n more.</source>
         <translation><numerusform>E mais %n.</numerusform><numerusform>E mais %n.</numerusform></translation>
     </message>
     <message>
-        <location filename="../qml/RestoreSheet.qml" line="134"/>
+        <location filename="../qml/RestoreSheet.qml" line="141"/>
         <source>Replace</source>
         <translation>Substituir</translation>
     </message>
     <message>
-        <location filename="../qml/RestoreSheet.qml" line="134"/>
+        <location filename="../qml/RestoreSheet.qml" line="141"/>
         <source>Restore</source>
         <translation>Restaurar</translation>
     </message>
     <message>
-        <location filename="../qml/RestoreSheet.qml" line="135"/>
+        <location filename="../qml/RestoreSheet.qml" line="142"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
     </message>

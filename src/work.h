@@ -44,6 +44,8 @@ public:
     };
     QJsonObject restore(const Wish &wish); // {places: […], kept: […], rest, files, bytes, errors, damaged}
 
+    // the folder that this one of a restore goes into: its own, the chosen one, or the home folder when its own isn't there or belongs to somebody else
+    static QByteArray into(const QByteArray &path, const QString &way, const QByteArray &folder, const QByteArray &home);
     static QJsonObject failed(const QString &result, const QString &detail = {});
 
 private:

@@ -15,6 +15,8 @@ Sheet {
     property int turn: 0
     readonly property bool whole: entries.length === 1 && entries[0].type === "dir"
     readonly property bool other: desk.state.other === true
+    readonly property string target: way === "folder" ? folder : way === "fill" && other ? desk.plan.home : "" // empty: each to its own place
+    readonly property var places: open && (way !== "folder" || folder) ? [...new Set(entries.map(e => desk.into(e.path, way, target)))] : []
     readonly property bool may: way === "folder" ? folder !== "" : way === "replace" ? compared !== null && !looking : true
     glyph: "restore-page"
     cardWidth: 540
@@ -33,7 +35,7 @@ Sheet {
     }
     function choose(name) {
         way = name;
-        if (name === "folder" && !folder)
+        if (name === "folder") // again too: the one that was chosen may be the wrong one
             app.pickFolder(qsTr("Where shall it go?"), path => folder = path);
         if (name === "replace" && !compared)
             compare();
@@ -69,10 +71,8 @@ Sheet {
         if (!may)
             return;
         const wish = { snapshot: snapshot.id, time: snapshot.time, paths: entries.map(e => e.path), way: way };
-        if (way === "folder")
-            wish.folder = folder;
-        else if (way === "fill" && other)
-            wish.folder = desk.plan.home;
+        if (target)
+            wish.folder = target;
         desk.ask("Restore", [other, wish], answer => { if (answer.result) app.toast(answer.result === "busy" ? qsTr("Something else is still running.") : desk.words(answer.result), "error"); });
         open = false;
         app.rest();
@@ -109,9 +109,16 @@ Sheet {
         MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; onClicked: sheet.choose(option.value) }
     }
     Way { value: "beside"; name: qsTr("Beside what is there"); note: qsTr("Nothing is replaced. When a name is taken, the one from the backup gets the date in its name.") }
-    Way { value: "folder"; name: sheet.folder ? qsTr("In %1").arg(sheet.desk.name(sheet.folder)) : qsTr("In another folder…"); note: qsTr("Nothing is replaced there either.") }
+    Way { value: "folder"; name: qsTr("In another folder…"); note: qsTr("Nothing is replaced there either.") }
     Way { visible: sheet.whole; value: "fill"; name: sheet.other ? qsTr("Into your home folder") : qsTr("Only what is missing"); note: sheet.other ? qsTr("Everything in it goes to its place. What is there already stays, and its version from the backup goes into a folder “Restored”.") : qsTr("What was deleted comes back to its place. What is there stays, and its version from the backup goes into a folder “Restored”.") }
     Way { visible: !sheet.other; value: "replace"; name: qsTr("In the place of what is there"); note: qsTr("What is there now is kept, with “replaced” and the time in its name.") }
+    Column { // in full, before anything is written
+        visible: sheet.places.length > 0
+        width: parent.width
+        spacing: 4
+        Repeater { model: sheet.places.slice(0, 4); Words { required property string modelData; wrapMode: Text.WrapAtWordBoundaryOrAnywhere; color: Theme.text; text: qsTr("Goes into %1").arg(modelData) } }
+        Words { visible: sheet.places.length > 4; text: visible ? qsTr("And %n more.", "", sheet.places.length - 4) : "" }
+    }
     Rectangle {
         visible: sheet.way === "replace"
         width: parent.width

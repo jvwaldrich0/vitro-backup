@@ -3,6 +3,7 @@
 #include "text.h"
 #include "vault.h"
 #include "words.h"
+#include "work.h"
 
 #include <QClipboard>
 #include <QDBusConnection>
@@ -206,6 +207,11 @@ QString Desk::ago(double ms) const
 QString Desk::pack(const QUrl &file) const { return Text::pack(QFile::encodeName(QDir::cleanPath(file.toLocalFile()))); }
 QString Desk::typed(const QString &path) const { return Text::pack(path.trimmed().toUtf8()); }
 QString Desk::name(const QString &packed) const { return Text::name(Text::unpack(packed)); }
+
+QString Desk::into(const QString &packed, const QString &way, const QString &folder) const
+{
+    return Text::name(Work::into(Text::unpack(packed), way, Text::unpack(folder), Text::unpack(m_plan["home"_L1].toString())));
+}
 
 QString Desk::last(const QString &packed) const
 {

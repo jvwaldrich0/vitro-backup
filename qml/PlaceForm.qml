@@ -119,7 +119,8 @@ Column {
             Column {
                 width: parent.width - 30
                 spacing: 6
-                Text { width: parent.width; wrapMode: Text.Wrap; textFormat: Text.PlainText; color: Theme.text; font.pixelSize: 13; text: form.looking ? qsTr("Looking…") : form.found?.result ? form.app.desk.words(form.found.result) : form.existing && !form.found?.exists ? qsTr("There are no backups there.") : form.found?.exists ? (form.existing ? qsTr("There are backups there.") : qsTr("There are backups there already. With their password they go on, and nothing of them is lost.")) : qsTr("The backups go to %1").arg(form.found?.name ?? "") }
+                Text { width: parent.width; wrapMode: Text.WrapAtWordBoundaryOrAnywhere; textFormat: Text.PlainText; color: Theme.text; font.pixelSize: 13; text: form.looking ? qsTr("Looking…") : form.found?.result ? form.app.desk.words(form.found.result) : form.existing && !form.found?.exists ? qsTr("There are no backups there.") : form.found?.exists ? (form.existing ? qsTr("There are backups there.") : qsTr("There are backups there already. With their password they go on, and nothing of them is lost.")) : qsTr("The backups go to %1").arg(form.found?.place ?? "") }
+                Words { visible: !!form.found?.exists; wrapMode: Text.WrapAtWordBoundaryOrAnywhere; text: form.found?.place ?? "" }
                 Words { visible: !!form.found?.detail; text: form.found?.detail ?? "" }
                 Words { visible: form.good && (form.found?.free ?? 0) > 0 && !form.existing; text: qsTr("%1 are free.").arg(form.app.desk.size(form.found?.free ?? 0)) }
                 Words { visible: form.good && !form.existing && !!form.found?.same; color: Theme.warning; text: qsTr("This is the same disk as the one with your files. When it breaks or is stolen, the backups are gone with it. It only helps against files that are deleted by mistake.") }

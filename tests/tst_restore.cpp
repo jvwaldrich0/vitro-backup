@@ -195,6 +195,12 @@ void tst_restore::elsewhere() // its folder isn't there any more
     QVERIFY(w.create());
     const QString id = w.backup()["snapshot"_L1].toString();
     QVERIFY(QDir(QFile::decodeName(w.at("home/a"))).removeRecursively());
+    const QByteArray home = w.at("home"), gone = w.at("home/a/b/c.txt");
+    QCOMPARE(Work::into(gone, u"beside"_s, {}, home), home); // what the window says before
+    QCOMPARE(Work::into(gone, u"replace"_s, {}, home), w.at("home/a/b"));
+    QCOMPARE(Work::into(gone, u"fill"_s, {}, home), gone);
+    QCOMPARE(Work::into(gone, u"folder"_s, "/chosen", home), QByteArray("/chosen"));
+    QCOMPARE(Work::into(w.at("home/a"), u"beside"_s, {}, "/other"), home);
     const QJsonObject out = w.restore(id, {w.at("home/a/b/c.txt")}, u"beside"_s);
     GOOD(out);
     QCOMPARE(Text::unpack(out["places"_L1][0].toString()), w.at("home/c.txt")); // the answer says where

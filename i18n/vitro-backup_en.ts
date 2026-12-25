@@ -4,17 +4,17 @@
 <context>
     <name>Desk</name>
     <message numerus="yes">
-        <location filename="../src/desk.cpp" line="203"/>
+        <location filename="../src/desk.cpp" line="204"/>
         <source>%n minute(s) ago</source>
         <translation><numerusform>%n minute ago</numerusform><numerusform>%n minutes ago</numerusform></translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/desk.cpp" line="203"/>
+        <location filename="../src/desk.cpp" line="204"/>
         <source>%n hour(s) ago</source>
         <translation><numerusform>%n hour ago</numerusform><numerusform>%n hours ago</numerusform></translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/desk.cpp" line="203"/>
+        <location filename="../src/desk.cpp" line="204"/>
         <source>%n day(s) ago</source>
         <translation><numerusform>%n day ago</numerusform><numerusform>%n days ago</numerusform></translation>
     </message>
@@ -90,27 +90,28 @@
 <context>
     <name>RestoreSheet</name>
     <message numerus="yes">
-        <location filename="../qml/RestoreSheet.qml" line="21"/>
+        <location filename="../qml/RestoreSheet.qml" line="23"/>
         <source>Restore %n thing(s)</source>
         <translation><numerusform>Restore %n thing</numerusform><numerusform>Restore %n things</numerusform></translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/RestoreSheet.qml" line="128"/>
+        <location filename="../qml/RestoreSheet.qml" line="135"/>
         <source>%n file(s) go back to an older state.</source>
         <translation><numerusform>%n file goes back to an older state.</numerusform><numerusform>%n files go back to an older state.</numerusform></translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/RestoreSheet.qml" line="128"/>
+        <location filename="../qml/RestoreSheet.qml" line="135"/>
         <source>%n file(s) aren&apos;t in the backup and will only be in the replaced folder.</source>
         <translation><numerusform>%n file isn't in the backup and will only be in the replaced folder.</numerusform><numerusform>%n files aren't in the backup and will only be in the replaced folder.</numerusform></translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/RestoreSheet.qml" line="128"/>
+        <location filename="../qml/RestoreSheet.qml" line="135"/>
         <source>%n deleted file(s) come back.</source>
         <translation><numerusform>%n deleted file comes back.</numerusform><numerusform>%n deleted files come back.</numerusform></translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/RestoreSheet.qml" line="130"/>
+        <location filename="../qml/RestoreSheet.qml" line="120"/>
+        <location filename="../qml/RestoreSheet.qml" line="137"/>
         <source>And %n more.</source>
         <translation><numerusform>And %n more.</numerusform><numerusform>And %n more.</numerusform></translation>
     </message>

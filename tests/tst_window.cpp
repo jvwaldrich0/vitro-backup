@@ -217,6 +217,7 @@ void tst_window::firstBackupAndBack()
     QVERIFY(g.click(u"Next"_s));
     QVERIFY(!g.button(u"Next"_s)); // it needs a place
     g.folder(w.at("disk"));
+    QVERIFY(g.says(u"The backups go to "_s + QFile::decodeName(w.at("disk")))); // in full, not only the name of a disk
     QVERIFY(g.click(u"Next"_s));
     QVERIFY(g.click(u"Next"_s));
 
@@ -256,6 +257,7 @@ void tst_window::firstBackupAndBack()
     g.hit(g.row(u"letter.txt"_s));
     QVERIFY(g.click(u"Restore…"_s));
     QTRY_VERIFY(g.sheet());
+    QVERIFY(g.says(u"Goes into "_s + QFile::decodeName(w.at("home/Documents")))); // before anything is written
     QVERIFY(g.click(u"Restore"_s));
     QVERIFY(g.says(u"It is restored"_s, 20'000));
     QCOMPARE(w.read(w.at("home/Documents/letter.txt")), QByteArray("Dear Bruno"));
