@@ -1,0 +1,18 @@
+[Desktop Entry]
+Type=Application
+Name=Vitro Backup
+Name[es]=Vitro Backup
+Name[pt]=Vitro Backup
+GenericName=Backup and restore
+GenericName[es]=Copias de seguridad y restauración
+GenericName[pt]=Backup e restauração
+Comment=Keep encrypted copies of your files, and get them back
+Comment[es]=Guarde copias cifradas de sus archivos y recupérelas
+Comment[pt]=Guarde cópias cifradas dos seus arquivos e traga-os de volta
+Exec=@CMAKE_INSTALL_FULL_BINDIR@/vitro-backup
+Icon=@APP_ID@
+Terminal=false
+StartupNotify=true
+StartupWMClass=vitro-backup
+Categories=Qt;KDE;System;Archiving;
+Keywords=backup;restore;copy;snapshot;recover;restic;encrypted;vitro;cópia;segurança;restaurar;recuperar;copia;seguridad;respaldo;

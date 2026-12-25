@@ -1,0 +1,11 @@
+[Unit]
+Description=Vitro Backup: once an hour, and right away when hours were missed
+
+[Timer]
+Unit=vitro-backup-tick.service
+OnCalendar=hourly
+RandomizedDelaySec=5min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,18 @@
+[Unit]
+Description=Vitro Backup: makes the backups and restores them
+
+[Service]
+Type=dbus
+BusName=@APP_ID@
+ExecStart=@CMAKE_INSTALL_FULL_BINDIR@/vitro-backupd
+# without a plan it ends by itself, and D-Bus starts it when it is needed
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+LimitCORE=1
+UMask=0077
+# restic gets a moment to put its lock away
+TimeoutStopSec=20
+
+[Install]
+WantedBy=default.target
