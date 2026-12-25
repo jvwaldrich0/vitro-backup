@@ -97,7 +97,7 @@ private:
         QVERIFY(rests());
     }
 
-    const QByteArray Word = "correct horse battery";
+    const QByteArray Word = "only this program says so"; // the others run beside it, and one shows theirs in a command
     QDBusConnection m_bus = QDBusConnection(u"none"_s);
     std::unique_ptr<World> m_world;
     std::unique_ptr<Service> m_service;
@@ -119,6 +119,7 @@ void tst_service::initTestCase()
 void tst_service::init()
 {
     m_world = std::make_unique<World>();
+    m_world->password = std::make_shared<const Secret>(QByteArray(Word.constData(), Word.size()));
     m_world->plan.id.clear();
     m_world->plan.keep = {1, 0, 0, 0}; // of one day the last one
     for (int i = 0; i < 12; ++i)
