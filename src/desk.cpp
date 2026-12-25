@@ -192,7 +192,7 @@ QString Desk::date(double ms, bool withTime) const
         return {};
     const QDateTime time = QDateTime::fromMSecsSinceEpoch(qint64(ms));
     const QDate today = QDate::currentDate();
-    const QString day = time.date() == today ? tr("Today") : time.date() == today.addDays(-1) ? tr("Yesterday") : QLocale().toString(time.date(), time.date().year() == today.year() ? u"ddd, d MMM"_s : u"d MMM yyyy"_s);
+    const QString day = time.date() == today ? tr("Today") : time.date() == today.addDays(-1) ? tr("Yesterday") : QLocale().toString(time.date(), time.date().year() == today.year() ? u"ddd, d MMM"_s : u"d MMM yyyy"_s).remove(u'.'); // "28 jan." would end sentences twice
     return withTime ? day + u", "_s + QLocale().toString(time.time(), QLocale::ShortFormat) : day;
 }
 

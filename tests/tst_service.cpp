@@ -1,58 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // The service over D-Bus, with a wallet, a clock and a desktop that are made up. With --service this program is the service
 // itself, so that it can be killed.
-#include "service.h"
-#include "world.h"
+#include "purse.h"
 
 #include <QDBusConnectionInterface>
 #include <QDBusPendingCallWatcher>
 #include <QDBusReply>
 #include <csignal>
-#include <sys/prctl.h>
 
 static const QString Name = QStringLiteral(APP_ID);
-
-struct Purse : Vault { // in a file of the test, so that it is still there after a kill
-    QString path;
-    std::atomic_bool missing = false, locked = false;
-    Answer read(const QString &id, bool ask) override
-    {
-        if (missing)
-            return {nullptr, u"walletMissing"_s, {}};
-        if (locked && !ask)
-            return {nullptr, u"walletLocked"_s, {}};
-        QFile file(path + u'/' + id);
-        if (!file.open(QIODevice::ReadOnly))
-            return {nullptr, u"noPassword"_s, {}};
-        return {std::make_shared<const Secret>(file.readAll()), {}, {}};
-    }
-    Answer write(const QString &id, const QString &, const Password &password) override
-    {
-        QFile file(path + u'/' + id);
-        if (missing || !file.open(QIODevice::WriteOnly))
-            return {nullptr, u"walletMissing"_s, {}};
-        file.write(password->data(), qint64(password->size()));
-        return {password, {}, {}};
-    }
-    void remove(const QString &id) override { QFile::remove(path + u'/' + id); }
-};
-
-static Service::Around around(const QByteArray &top, const std::shared_ptr<Purse> &purse)
-{
-    Service::Around out;
-    const QString folder = QFile::decodeName(top);
-    out.work.home = top + "home";
-    out.work.etc = {};
-    out.work.lists = folder + u"lists"_s;
-    out.config = folder + u"config"_s;
-    out.state = folder + u"state"_s;
-    purse->path = folder + u"purse"_s;
-    QDir().mkpath(purse->path);
-    out.vault = purse;
-    out.now = [] { return Service::Now(); };
-    out.units = false;
-    return out;
-}
 
 class Bell : public QObject // the notifications of the desktop
 {
@@ -554,15 +510,11 @@ void tst_service::killed() // at any moment, the service or restic. The next run
 
 int main(int argc, char *argv[])
 {
+    if (!qEnvironmentVariableIsSet("QTEST_FUNCTION_TIMEOUT"))
+        qputenv("QTEST_FUNCTION_TIMEOUT", "7200000"); // killed() with many rounds
     QCoreApplication app(argc, argv);
-    if (argc == 3 && QByteArray(argv[1]) == "--service") {
-        prctl(PR_SET_PDEATHSIG, SIGKILL);
-        Service service(around(argv[2], std::make_shared<Purse>()));
-        if (!service.claim())
-            return 1;
-        service.start();
-        return app.exec();
-    }
+    if (argc == 3 && QByteArray(argv[1]) == "--service")
+        return serve(app, argv[2]);
     tst_service test;
     return QTest::qExec(&test, argc, argv);
 }
